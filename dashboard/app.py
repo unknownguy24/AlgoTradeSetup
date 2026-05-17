@@ -31,6 +31,13 @@ def format_number(value) -> str:
     return f"{value:,.2f}"
 
 
+def format_date(value) -> str:
+    """Format pandas timestamps and datetime-like values for Streamlit metrics."""
+    if value is None:
+        return "N/A"
+    return value.strftime("%Y-%m-%d") if hasattr(value, "strftime") else str(value)
+
+
 @st.cache_data(show_spinner=False)
 def load_backtest_results(
     csv_path: str,
@@ -54,8 +61,8 @@ def load_backtest_results(
 def metric_cards(stats) -> None:
     """Render the main performance metrics."""
     cards = [
-        ("Start date", stats.get("Start")),
-        ("End date", stats.get("End")),
+        ("Start date", format_date(stats.get("Start"))),
+        ("End date", format_date(stats.get("End"))),
         ("Total return", format_percent(stats.get("Return [%]"))),
         ("Buy & hold", format_percent(stats.get("Buy & Hold Return [%]"))),
         ("CAGR", format_percent(stats.get("CAGR [%]"))),

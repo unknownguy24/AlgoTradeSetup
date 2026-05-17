@@ -1,7 +1,14 @@
 from pathlib import Path
+import sys
 
 import plotly.graph_objects as go
 import streamlit as st
+
+# Streamlit executes this file from the dashboard/ folder. Add the project root
+# so imports like backtests.runner work from both VS Code and the terminal.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from backtests.runner import run_supertrend_ema_research
 from config.settings import COMMISSION, DATA_FILE, INITIAL_CASH
